@@ -3,19 +3,22 @@ name: Go
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '23 7 * * 1'
 
 permissions:
   contents: read
 
 jobs:
   unit:
+    if: github.event_name != 'schedule'
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
-            go: 1.26.9
+            go: 1.26.11
           - os: ubuntu-latest
             go: stable
           - os: macos-latest
@@ -31,6 +34,7 @@ jobs:
       - run: go test -shuffle=on ./...
 
   quality:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -44,6 +48,7 @@ jobs:
       - run: go mod tidy && git diff --exit-code -- go.mod go.sum
 
   integration:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -51,6 +56,7 @@ jobs:
       - run: make integration
 
   lint:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

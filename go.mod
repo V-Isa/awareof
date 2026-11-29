@@ -1,6 +1,6 @@
 module github.com/V-Isa/awareof
 
-go 1.26.9
+go 1.26.11
 
 require (
 	github.com/bmatcuk/doublestar/v4 v4.10.0
